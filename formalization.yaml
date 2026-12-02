@@ -18,12 +18,12 @@ sources:
   - title: "Homometric planar lattice-convex sets: geometric constructibility and classification (Averkov-Langfeld Questions 2.4 & 2.7)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets"
+    id: "https://doi.org/10.5281/zenodo.24758127"
     type: paper
-    location: "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets"
+    location: "https://doi.org/10.5281/zenodo.24758127"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets."
 
 related_formalizations: []
 
