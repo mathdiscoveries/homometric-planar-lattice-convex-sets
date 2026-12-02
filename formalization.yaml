@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Homometric planar lattice-convex sets: geometric constructibility and classification (Averkov-Langfeld Questions 2.4 & 2.7)"
+  description: "Planar lattice-convex sets K, L in Z^2 are homometric if they share the same discrete covariogram, and nontrivially homometric if L is not a translate of K or -K. Let f_K = h_1 h_2 and f_L = +/- h_1 h_2^* be any Rosenblatt-Seymour factorization. If Newt(h_2) is two-dimensional, of lattice width one, and not centrally symmetric, then up to a Z^2-affine automorphism and translations, K = S + T_{N-1,n-1} and L = S + (-T_{N-1,n-1}) for N > n >= 1. If N - n >= 2, then S is a parallelogram and the pair is trivial; for nontrivial pairs, N = n + 1 and (K, L) is an Averkov-Langfeld Corollary 2.6 pair. Consequently every nontrivial homometric pair of width <= 3 lies in Corollary 2.6, while width >= 4 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C05", "52B20", "52A10"]
+
+sources:
+  - title: "Homometric planar lattice-convex sets: geometric constructibility and classification (Averkov-Langfeld Questions 2.4 & 2.7)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets"
+    type: paper
+    location: "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via HomometricPlanarLatticeConvexSets/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "HomometricPlanarLatticeConvexSets"
+  theorems:
+    - name: "theorem_W1_i"
+      informal: "**Theorem W1(i).** Let `K, L ∈ K(ℤ²)` be homometric and let `(h₁, h₂)` be any RS factorization with `Q = Newt h₂` two-dimensional, of lattice width one, and not centrally symmetric. After one affine automorphism of `ℤ²` applied to both `K` and `L` (and to `h₁, h₂`), and translations, there are `N > n ≥ 1` and a finite `S ⊆ ℤ²` with `K = S ⊕ T_{N-1, n-1}`, `L = S ⊕ (-T_{N-1, n-1})`, and, with `g = gcd(N, n)`, up to monomials and a common sign, `h₂ = c(x) ([N/g]_{x^g} + y [n/g]_{x^g})` and `h₁ = ([g]_x / c(x)) f_S` for some `c ∈ ℤ[x]` dividing `[g]_x`."
+    - name: "theorem_W1_ii"
+      informal: "**Theorem W1(ii).** Under the hypotheses of W1, if `L ∉ [K]`, then in (i) one must have `N = n + 1`, `g = 1`, `c = ±1` (so `c = 1` after absorbing the sign), `h₂ = f_T` and `h₁ = f_S` up to monomials and a common sign, and, choosing the translations of (i) so that `o ∈ S`, `(K, L)` is a pair of AL12 Corollary 2.6 with `T = T_{n, n-1}`; in particular `(K, L)` is geometrically constructible."
+    - name: "theorem_W1_iii"
+      informal: "**Theorem W1(iii).** The same holds with the roles of `h₁` and `h₂` exchanged (`P = Newt h₁` two-dimensional, of lattice width one, and not centrally symmetric), with `L` replaced by `-L`."
+    - name: "corollary_W1_2"
+      informal: "**Corollary W1.2.** If `(K, L)` is nontrivially homometric in `K(ℤ²)` and `K` has lattice width at most `3`, then up to an affine automorphism of `ℤ²` and replacing `L` by an element of `[L]`, `(K, L)` is a pair of AL12 Corollary 2.6."
+    - name: "corollary_W1_3"
+      informal: "**Corollary W1.3.** A nontrivially homometric pair `(K, L)` in `K(ℤ²)` that is not geometrically constructible, or is geometrically constructible but is not (up to an affine automorphism of `ℤ²` and replacing `L` by an element of `[L]`) a pair of AL12 Corollary 2.6, has both factor polygons `Newt h₁`, `Newt h₂` of lattice width at least `2` in every RS factorization; in particular `K` and `L` have lattice width at least `4`."
+    - name: "corollary_W1_5"
+      informal: "**Corollary W1.5.** In the situation of W1(i), if `N - n ≥ 2`, then `S` is a translate of `{i (-N, 1) + j (n, 1) : 0 ≤ i ≤ p, 0 ≤ j ≤ q}` for some `p, q ≥ 0`; in particular `L ∈ [K]`."

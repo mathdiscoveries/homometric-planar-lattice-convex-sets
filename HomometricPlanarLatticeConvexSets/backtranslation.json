@@ -1,0 +1,151 @@
+{
+  "packet_sha256": "2b921b5e7982833a3baabcc52770d5793b29f3b067754edebdaa95d486f31e27",
+  "family": "anthropic",
+  "model": "claude-opus-5-5",
+  "harness": "claude",
+  "renderings": [
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+      "english": "Notation (all from the packet): points are elements of Z^2; for a finite K ⊆ Z^2, K+t is its translate and −K = {−p : p ∈ K}; for e ∈ Aut(Z^2) (an additive group automorphism of Z^2, i.e. an element of GL_2(Z), determinant ±1 allowed), e(K) is the image; Laurent polynomials are elements of the group ring Z[Z^2] with x^v the monomial of exponent v; f_K = Σ_{p∈K} x^p; h* = h(x^{-1}) (exponents negated); e_*h is h with every exponent v replaced by e(v); for P ∈ Z[X], P(x_1) denotes P embedded with exponent i ↦ (i,0); B_g(X) = 1 + X + ... + X^{g−1}; T(k,l) = {(i,0) : 0 ≤ i ≤ k} ∪ {(i,1) : 0 ≤ i ≤ l}; A ⊕ B = C means every a+b (a∈A, b∈B) lies in C and every point of C has exactly one such representation.\n\nStatement. Let K, L be finite subsets of Z^2, each lattice-convex (every integer point in the real convex hull belongs to the set) and two-dimensional (the real affine span is all of R^2). Suppose K and L are homometric: |K ∩ (K+u)| = |L ∩ (L+u)| for every u ∈ Z^2 (NOT assumed nontrivially homometric). Let h_1, h_2 ∈ Z[Z^2] be arbitrary Laurent polynomials for which there exist c_1, c_2 ∈ Z^2 and ε ∈ {1, −1} with f_K = x^{c_1} h_1 h_2 and f_L = ε x^{c_2} h_1 h_2*. Assume further that (a) the Newton polygon of h_2 (real convex hull of the exponent support of h_2) is two-dimensional, (b) the exponent support of h_2 has lattice width exactly 1 (some primitive u ∈ Z^2, gcd(u_1,u_2)=1, has max−min of ⟨u,·⟩ on the support ≤ 1, and every primitive u has max−min ≥ 1), and (c) the Newton polygon of h_2 is not centrally symmetric (there is no real c with P = c − P). Then there exist e ∈ Aut(Z^2), t_K, t_L ∈ Z^2, natural numbers N, n, a, b, a finite S ⊆ Z^2, integer polynomials c, q ∈ Z[X], σ ∈ {1, −1} and v_1, v_2 ∈ Z^2 such that, writing g = gcd(N, n): 1 ≤ n < N; a·g = N; b·g = n; e(K) + t_K = S ⊕ T(N−1, n−1); e(L) + t_L = S ⊕ (−T(N−1, n−1)) (note: e(L), not e(−L), and t_K, t_L are independent); c·q = B_g in Z[X]; e_*h_2 = σ · x^{v_2} · c(x_1) · (Σ_{i=0}^{a−1} x_1^{i g} + x_2 · Σ_{i=0}^{b−1} x_1^{i g}); and e_*h_1 = σ · x^{v_1} · q(x_1) · f_S (the same sign σ in both). Here N−1 and n−1 are natural-number subtractions but are exact because n ≥ 1 and N > n; T(N−1, n−1) has N points on row y=0 and n points on row y=1."
+    },
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+      "english": "Notation as in theorem_W1_i. Let K, L be finite, lattice-convex, two-dimensional subsets of Z^2 that are nontrivially homometric: |K ∩ (K+u)| = |L ∩ (L+u)| for all u ∈ Z^2, and L is neither a translate of K nor a translate of −K. Let h_1, h_2 ∈ Z[Z^2] satisfy f_K = x^{c_1} h_1 h_2 and f_L = ε x^{c_2} h_1 h_2* for some c_1, c_2 ∈ Z^2, ε ∈ {±1}; assume the Newton polygon of h_2 is two-dimensional, the exponent support of h_2 has lattice width exactly 1, and the Newton polygon of h_2 is not centrally symmetric. Then all three of the following hold.\n(A) There exist e ∈ Aut(Z^2), t_K, t_L ∈ Z^2, n ∈ N, a finite S ⊆ Z^2, σ ∈ {±1}, v_1, v_2 ∈ Z^2 such that (e(K)+t_K, e(L)+t_L) is an AL12 Corollary-2.6 pair with parameters n, S (see IsAL12Cor26PairWith: n ≥ 1, 0 ∈ S, e(K)+t_K = S ⊕ T(n, n−1), e(L)+t_L = S ⊕ (−T(n, n−1)), S lattice-convex relative to the lattice Z(−n−1,1)+Z(n,1), conv(S) two-dimensional, every edge of conv(S) parallel to (−n−1,1), (n,1) or (−1,2), S not centrally symmetric), and e_*h_2 = σ x^{v_2} f_{T(n,n−1)} and e_*h_1 = σ x^{v_1} f_S.\n(B) K and L are geometrically constructible: there exist finite S, T ⊆ Z^2, a translate K' of K or of −K, and a translate L' of L or of −L, with K' = S ⊕ T and L' = S ⊕ (−T).\n(C) For EVERY e ∈ Aut(Z^2), t_K, t_L ∈ Z^2, natural numbers N, n, finite S ⊆ Z^2 and c, q ∈ Z[X]: if 1 ≤ n < N, e(K)+t_K = S ⊕ T(N−1, n−1), e(L)+t_L = S ⊕ (−T(N−1, n−1)), and c·q = B_{gcd(N,n)}, then N = n+1, gcd(N,n) = 1, and c = 1 or c = −1. (This clause quantifies over all such decompositions and does not refer to h_1, h_2.) All natural subtractions n−1, N−1 here are exact since n ≥ 1 and N > n."
+    },
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+      "english": "Notation as in theorem_W1_i. Let K, L be finite, lattice-convex, two-dimensional subsets of Z^2 that are homometric (|K ∩ (K+u)| = |L ∩ (L+u)| for all u ∈ Z^2; NOT assumed nontrivial). Let h_1, h_2 ∈ Z[Z^2] satisfy f_K = x^{c_1} h_1 h_2 and f_L = ε x^{c_2} h_1 h_2* for some c_1, c_2 ∈ Z^2 and ε ∈ {±1}. Assume now the hypotheses are on h_1 (the factor that is NOT reflected): the Newton polygon of h_1 is two-dimensional, the exponent support of h_1 has lattice width exactly 1, and the Newton polygon of h_1 is not centrally symmetric. Then both of the following hold.\n(A) There exist e ∈ Aut(Z^2), t_K, t_L ∈ Z^2, N, n, a, b ∈ N, finite S ⊆ Z^2, c, q ∈ Z[X], σ ∈ {±1}, v_1, v_2 ∈ Z^2 with g = gcd(N,n) such that: 1 ≤ n < N; a·g = N; b·g = n; e(K)+t_K = S ⊕ T(N−1, n−1); e(−L)+t_L = S ⊕ (−T(N−1, n−1)) (note the reflection −L here); c·q = B_g; e_*h_1 = σ x^{v_1} c(x_1)(Σ_{i<a} x_1^{i g} + x_2 Σ_{i<b} x_1^{i g}); e_*h_2 = σ x^{v_2} q(x_1) f_S.\n(B) If additionally L is neither a translate of K nor a translate of −K, then: (B1) there exist e ∈ Aut(Z^2), t_K, t_L, n, finite S, σ ∈ {±1}, v_1, v_2 such that (e(K)+t_K, e(−L)+t_L) is an AL12 Corollary-2.6 pair with parameters n, S (IsAL12Cor26PairWith), e_*h_1 = σ x^{v_1} f_{T(n,n−1)} and e_*h_2 = σ x^{v_2} f_S; (B2) K, L are geometrically constructible (as defined in theorem_W1_ii (B)); and (B3) for EVERY e ∈ Aut(Z^2), t_K, t_L ∈ Z^2, N, n ∈ N, finite S, c, q ∈ Z[X] with 1 ≤ n < N, e(K)+t_K = S ⊕ T(N−1,n−1), e(−L)+t_L = S ⊕ (−T(N−1,n−1)) and c·q = B_{gcd(N,n)}, one has N = n+1, gcd(N,n) = 1 and c = ±1. Natural subtractions are exact since n ≥ 1, N > n."
+    },
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_2",
+      "english": "Let K, L be finite, lattice-convex, two-dimensional subsets of Z^2 that are nontrivially homometric (|K ∩ (K+u)| = |L ∩ (L+u)| for all u ∈ Z^2, and L is neither a translate of K nor of −K). If there is a primitive vector u ∈ Z^2 (gcd(u_1,u_2) = 1) with u·(p − q) ≤ 3 for all p, q ∈ K (i.e. K has lattice width at most 3), then K, L are equivalent to an AL12 Corollary-2.6 pair: there exist e ∈ Aut(Z^2) (GL_2(Z), determinant ±1), t ∈ Z^2 and a set L' that is a translate of L or of −L, such that (e(K)+t, e(L')+t) is an AL12 Corollary-2.6 pair, i.e. for some n ≥ 1 and finite S ∋ 0: e(K)+t = S ⊕ T(n, n−1), e(L')+t = S ⊕ (−T(n, n−1)), S ⊆ Λ_n := Z(−n−1,1)+Z(n,1) and every point of Λ_n in conv(S) lies in S, conv(S) is two-dimensional, conv(S) equals the intersection of the three supporting slabs of S bounded by lines parallel to (−n−1,1), (n,1) and (−1,2) (all edges of conv(S) parallel to these directions), and S is not centrally symmetric about any point of (1/2)Z^2. The width hypothesis is only placed on K, not on L."
+    },
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_3",
+      "english": "Let K, L be finite, lattice-convex, two-dimensional subsets of Z^2 that are nontrivially homometric. Suppose (K, L) is NOT both geometrically constructible and equivalent to an AL12 Corollary-2.6 pair; literally the hypothesis is: either K, L are not geometrically constructible, or they are geometrically constructible and not equivalent to an AL12 Corollary-2.6 pair (this disjunction is logically equivalent to ¬(GeometricallyConstructible K L ∧ EquivToAL12Cor26Pair K L), i.e. (K, L) is a counterexample to AL12ClassificationConjecture). Then: (1) for every pair of Laurent polynomials h_1, h_2 ∈ Z[Z^2] with f_K = x^{c_1} h_1 h_2 and f_L = ε x^{c_2} h_1 h_2* (some c_1, c_2 ∈ Z^2, ε ∈ {±1}), both exponent supports of h_1 and of h_2 have lattice width ≥ 2 (for every primitive u ∈ Z^2 there are p, q in the support with u·(p−q) ≥ 2); and (2) K has lattice width ≥ 4 and L has lattice width ≥ 4 (for every primitive u there are p, q in the set with u·(p−q) ≥ 4)."
+    },
+    {
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_5",
+      "english": "Let K, L be finite, lattice-convex, two-dimensional subsets of Z^2 (no homometry hypothesis is stated). Let N, n be natural numbers with 1 ≤ n and n + 2 ≤ N, and let S ⊆ Z^2 be finite with K = S ⊕ T(N−1, n−1) and L = S ⊕ (−T(N−1, n−1)) exactly (no translation or linear change of coordinates; T(N−1, n−1) = {(i,0) : 0 ≤ i ≤ N−1} ∪ {(i,1) : 0 ≤ i ≤ n−1}, with N points in the bottom row and n ≤ N−2 points in the top row; the natural subtractions are exact since N ≥ 3 and n ≥ 1). Then (1) S is a translate of a lattice parallelogram with sides along (−N,1) and (n,1): there exist t ∈ Z^2 and p, q ∈ N with S = t + {i(−N,1) + j(n,1) : 0 ≤ i ≤ p, 0 ≤ j ≤ q} (p = 0 or q = 0 allowed, so degenerate segment/point 'parallelograms' are included), and (2) L is a translate of K or a translate of −K (so K, L are only trivially homometric)."
+    }
+  ],
+  "definitions": [
+    {
+      "name": "HomometricPlanarLatticeConvexSets.AL12ClassificationConjecture",
+      "english": "The proposition (a definition, not an asserted theorem): for all finite subsets K, L of Z^2, if K and L are each lattice-convex (every integer point lying in the real convex hull of the set belongs to the set) and two-dimensional (the real affine span of the set is all of R^2), and K, L are nontrivially homometric (|K ∩ (K+u)| = |L ∩ (L+u)| for every u ∈ Z^2, and L is not of the form K+t or −K+t for any t ∈ Z^2), then BOTH (i) K, L are geometrically constructible (there exist finite S, T ⊆ Z^2, a translate K' of K or −K, and a translate L' of L or −L, with K' = S ⊕ T and L' = S ⊕ (−T), ⊕ meaning Minkowski sum with unique representation) AND (ii) K, L are equivalent to an AL12 Corollary-2.6 pair (there exist e ∈ GL_2(Z), t ∈ Z^2 and a translate L' of L or of −L such that (e(K)+t, e(L')+t) satisfies IsAL12Cor26PairWith n S for some n ∈ N and finite S ⊆ Z^2)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.Pt",
+      "english": "Pt = Z × Z, the integer lattice Z^2 with componentwise addition."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.InKZ2",
+      "english": "For a finite K ⊆ Z^2: K is lattice-convex (every p ∈ Z^2 whose real image lies in conv_R(K) is in K) and the real affine span of K (viewed in R^2) is all of R^2, i.e. K contains three non-collinear points (in particular K is nonempty)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.LatticeConvex",
+      "english": "For a finite K ⊆ Z^2: for every p ∈ Z^2, if (p_1, p_2) ∈ R^2 lies in the real convex hull of K then p ∈ K (K = conv(K) ∩ Z^2)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsTwoDim",
+      "english": "For P ⊆ R^2: the affine span of P over R is the whole plane R^2."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.covariogram",
+      "english": "For finite K ⊆ Z^2 and u ∈ Z^2: the natural number |K ∩ (K + u)|, where K + u = {x + u : x ∈ K}."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.Homometric",
+      "english": "Finite K, L ⊆ Z^2 are homometric iff |K ∩ (K+u)| = |L ∩ (L+u)| for every u ∈ Z^2 (equal discrete covariograms)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.InEquivClass",
+      "english": "InEquivClass L K (note argument order): there exists t ∈ Z^2 with L = K + t or L = (−K) + t, where −K = {−p : p ∈ K}."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.NontriviallyHomometric",
+      "english": "K, L are homometric and L is neither a translate of K nor a translate of −K."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsRSFactorization",
+      "english": "IsRSFactorization K L h_1 h_2 for finite K, L ⊆ Z^2 and Laurent polynomials h_1, h_2 ∈ Z[Z^2] (group ring of Z^2 with integer coefficients): there exist c_1, c_2 ∈ Z^2 and ε ∈ {1, −1} such that Σ_{p∈K} x^p = x^{c_1} · h_1 · h_2 and Σ_{p∈L} x^p = ε · x^{c_2} · h_1 · h_2(x^{-1}), where h_2(x^{-1}) is h_2 with every exponent negated. No irreducibility, non-monomial, nonnegativity or nontriviality condition is imposed on h_1, h_2."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsPrimitive",
+      "english": "u ∈ Z^2 is primitive iff gcd(u_1, u_2) = 1 (natural-number gcd of the integers); excludes 0, includes (±1, 0) and (0, ±1)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.LatticeWidthLE",
+      "english": "LatticeWidthLE X w (X ⊆ Z^2 finite, w ∈ Z): there exists a primitive u ∈ Z^2 with u_1(p_1 − q_1) + u_2(p_2 − q_2) ≤ w for all p, q ∈ X; i.e. the width of X in some primitive direction is ≤ w (vacuously true for X empty)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.LatticeWidthGE",
+      "english": "LatticeWidthGE X w: for every primitive u ∈ Z^2 there exist p, q ∈ X with u_1(p_1 − q_1) + u_2(p_2 − q_2) ≥ w; i.e. the width of X in every primitive direction is ≥ w (false for X empty)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.HasLatticeWidth",
+      "english": "HasLatticeWidth X w: LatticeWidthLE X w and LatticeWidthGE X w, i.e. min over primitive u of (max_{p∈X} u·p − min_{q∈X} u·q) equals w exactly (the lattice width of X is w)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsDirectSum",
+      "english": "IsDirectSum S T K: every s + t with s ∈ S, t ∈ T lies in K, and every p ∈ K has exactly one representation p = s + t with (s, t) ∈ S × T. Equivalently K = S + T (Minkowski sum) with all |S||T| sums distinct; written K = S ⊕ T. (If S or T is empty, K must be empty.)"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.GeometricallyConstructible",
+      "english": "GeometricallyConstructible K L: there exist finite S, T, K', L' ⊆ Z^2 with K' = K + t or −K + t for some t, L' = L + t' or −L + t' for some t', K' = S ⊕ T and L' = S ⊕ (−T). No convexity, dimension, or size condition is placed on S or T, and no GL_2(Z) change of coordinates is used."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.trapezoid",
+      "english": "trapezoid k l (k, l ∈ N) = {(i, 0) : 0 ≤ i ≤ k} ∪ {(i, 1) : 0 ≤ i ≤ l} ⊆ Z^2: k+1 consecutive lattice points on the row y = 0 starting at the origin and l+1 on the row y = 1 starting at (0,1)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.w1",
+      "english": "w1 k = (−k − 1, 1) ∈ Z^2 (k ∈ N cast to Z)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.w2",
+      "english": "w2 l = (l + 1, 1) ∈ Z^2 (l ∈ N cast to Z)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.tileLattice",
+      "english": "tileLattice k l = {a·w1(k) + b·w2(l) : a, b ∈ Z} = Z(−k−1, 1) + Z(l+1, 1), a sublattice of Z^2 of index k + l + 2."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.LatticeConvexWrt",
+      "english": "LatticeConvexWrt Λ S: S ⊆ Λ and every point of Λ whose real image lies in the real convex hull of S belongs to S (S = conv(S) ∩ Λ)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.EdgesParallelTo",
+      "english": "EdgesParallelTo ws S: every real point p ∈ R^2 which, for every w in the list ws, lies weakly between min_{s∈S} φ_w(s) and max_{s∈S} φ_w(s) (φ_w(p) = w_2 p_1 − w_1 p_2, a linear form vanishing on the direction w) belongs to conv_R(S). Since the reverse inclusion is automatic, this says conv(S) equals the intersection of the supporting slabs of S parallel to the directions in ws, i.e. (for two-dimensional conv(S)) every edge of conv(S) is parallel to some w in ws. Vacuously true when S is empty and ws is nonempty."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.CentrallySymmetric",
+      "english": "For finite S ⊆ Z^2: there is c ∈ Z^2 with p ∈ S ⟺ c − p ∈ S for all p ∈ Z^2, i.e. S = c − S, symmetric about the point c/2 ∈ (1/2)Z^2. (True for S empty.)"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet",
+      "english": "For P ⊆ R^2: there is a real c ∈ R^2 with x ∈ P ⟺ c − x ∈ P for all x, i.e. P = c − P."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith",
+      "english": "IsAL12Cor26PairWith n S K L (n ∈ N; S, K, L finite subsets of Z^2): n ≥ 1; 0 ∈ S; K = S ⊕ T(n, n−1); L = S ⊕ (−T(n, n−1)), where T(n, n−1) = {(i,0) : 0 ≤ i ≤ n} ∪ {(i,1) : 0 ≤ i ≤ n−1} (n−1 is natural subtraction, exact because n ≥ 1); S ⊆ Λ_n := Z(−n−1, 1) + Z(n, 1) and S = conv(S) ∩ Λ_n; conv_R(S) is two-dimensional; every edge of conv(S) is parallel to (−n−1, 1), (n, 1) or their sum (−1, 2) in the sense of EdgesParallelTo; and S is not centrally symmetric about any point of (1/2)Z^2 (no c ∈ Z^2 with S = c − S)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.IsAL12Cor26Pair",
+      "english": "There exist n ∈ N and finite S ⊆ Z^2 with IsAL12Cor26PairWith n S K L."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.EquivToAL12Cor26Pair",
+      "english": "EquivToAL12Cor26Pair K L: there exist an additive automorphism e of Z^2 (any element of GL_2(Z), determinant ±1), a vector t ∈ Z^2 and a finite L' ⊆ Z^2 that is a translate of L or of −L, such that (e(K) + t, e(L') + t) is an AL12 Corollary-2.6 pair. The same t shifts both sets, but since L' ranges over all translates of ±L this imposes no extra restriction on the relative position. K itself is not replaced by −K except through e (e = −id is allowed)."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.parallelogram",
+      "english": "parallelogram N n p q (all in N) = {i·(−N, 1) + j·(n, 1) : 0 ≤ i ≤ p, 0 ≤ j ≤ q} ⊆ Z^2, the (p+1)×(q+1) grid of lattice points spanned by (−N, 1) and (n, 1); degenerate (segment or single point) when p = 0 or q = 0."
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.genFun / mono / refl / blockPoly / blockXStep / polyToLPoly / newtonPoly",
+      "english": "LPoly = Z[Z^2] (AddMonoidAlgebra Z (Z×Z)), Laurent polynomials in x_1, x_2. mono v = x^v. genFun K = Σ_{p∈K} x^p. refl f = f with exponents negated (f(x^{-1})). blockPoly m = 1 + X + ... + X^{m−1} ∈ Z[X] (= 0 for m = 0). blockXStep m g = Σ_{i=0}^{m−1} x^{(i g, 0)} = 1 + x_1^g + ... + x_1^{(m−1)g}. polyToLPoly P = Σ_i P_i x^{(i,0)}, i.e. P(x_1). newtonPoly h = real convex hull of the exponent support {v : coefficient of x^v in h is nonzero}."
+    }
+  ],
+  "notes": "packet_sha256 is the SHA-256 of the packet's canonical serialization (sorted keys, compact separators, UTF-8); the raw file bytes hash to d50218b4...ce2f6 (sorted keys, indent 2, trailing newline), same content. Literal caveats: (1) All natural-number subtractions flagged as footguns (n−1 in IsAL12Cor26PairWith; N−1, n−1 in W1_i/ii/iii and corollary_W1_5) are guarded: n ≥ 1 and N > n (or N ≥ n+2) are explicit hypotheses or conjuncts, so no truncation occurs; in theorem_W1_ii/iii clause (C)/(B3) the guards 1 ≤ n and n < N are premises. (2) theorem_W1_i and theorem_W1_iii assume only Homometric (not NontriviallyHomometric); W1_iii obtains the nontrivial conclusions under an explicit extra premise ¬InEquivClass L K. Homometry is not linked to IsRSFactorization by definition; the RS factorization is an independent hypothesis on arbitrary h_1, h_2 with a free sign ε ∈ {±1} on f_L and no irreducibility/non-monomial conditions. (3) In W1_i/ii the L-decomposition uses e(L)+t_L; in W1_iii it uses e(−L)+t_L (roles of h_1, h_2 swapped). Translations t_K, t_L are independent there, while EquivToAL12Cor26Pair uses one common t (harmless because L' ranges over translates of ±L). (4) The universally quantified rigidity clauses (W1_ii (C), W1_iii (B3)) quantify over every automorphism, translation, N, n, S and every factorization c·q of blockPoly(gcd(N,n)) and make no reference to h_1, h_2; their conclusion c = ±1 is consistent with gcd = 1 since blockPoly 1 = 1. (5) corollary_W1_3's hypothesis '¬GC ∨ GC ∧ ¬Equiv' parses as ¬GC ∨ (GC ∧ ¬Equiv) (∧ binds tighter than ∨, → loosest), equivalent to ¬(GC ∧ Equiv), i.e. a counterexample to AL12ClassificationConjecture; its conclusion is the conjunction of the h-width statement and both width ≥ 4 statements. (6) corollary_W1_2 bounds only K's lattice width (≤ 3), not L's. (7) corollary_W1_5 has no homometry hypothesis and requires exact (untranslated, untransformed) decompositions K = S ⊕ T(N−1,n−1), L = S ⊕ −T(N−1,n−1); its parallelogram allows p = 0 or q = 0. (8) CentrallySymmetric (on Z^2 finsets) uses an integer c, giving centers in (1/2)Z^2, which matches symmetry of a lattice set; IsCentrallySymmetricSet (real) uses real c. (9) LatticeWidthGE on an empty set is false and LatticeWidthLE on an empty set is true; supports of h's in the statements are nonempty because K is two-dimensional. (10) Aut(Z^2) (Pt ≃+ Pt) includes orientation-reversing maps. (11) refl shadows a library name; it is the local exponent-negation map, used only via IsRSFactorization. (12) AL12ClassificationConjecture is a Prop-valued definition; none of the six theorems asserts it outright (corollary_W1_2 proves its second conjunct under width ≤ 3; corollary_W1_3 constrains any counterexample)."
+}

@@ -1,0 +1,33 @@
+{
+  "model": "claude-opus-5-5-high",
+  "family": "anthropic",
+  "harness": "agy",
+  "role": "lean-spec-blind",
+  "effort": "high (encoded in the model id)",
+  "session_id": "11b9c780-0161-4585-8067-0cd05a93c0b0",
+  "started": "2026-12-01T11:02:03-0700",
+  "finished": "2026-12-01T11:09:08-0700",
+  "exit": 0,
+  "locked": true,
+  "sandbox_profile_sha256": "09e6d17c11c15363ae640b462b5eab08401592ba7f5f8b39fcebdece599e617c",
+  "brief_sha256": "2f9cf87dbf41cbb2e334eb1bc492aa2db680b3b24a21c15ed55282cd1e414472",
+  "theorem_md_sha256": "982ec2c1168d4c88fec33948f00e523cb9df5e477498d4dc584aa1beda4ad41b",
+  "specblind_lean_sha256": "ef4cdb5cbe6bd06f5b9cbdf9f117a8c9ce8185838cde68a0bab99f620b1269bb",
+  "notes_md_sha256": "99d6f9ed36bb4b4f649f3a8ef6776cbc393f0752a0232ea5ffcfaca62cea8c74",
+  "seat_log_sha256": "7e628fc96ad1c1adbc285c346884d4dde3f3006beab46f7c16f58bc355f7bf46",
+  "last_message_sha256": "8dc098827f03135bdac64813be316d509f112083c1d2d6cd2eedaef3e175e2bc",
+  "inputs": "theorem.md, lean-toolchain, lakefile.toml, and the brief; Mathlib v4.35.0 source read-only; no Spec.lean or project files",
+  "web_tool_calls": 0,
+  "barred_host_requests": 0,
+  "follow_up_messages_to_seat": 0,
+  "coordinator_edits": 0,
+  "spec_author_family": "google",
+  "theorems": [
+    "HomometricPlanarLatticeConvexSetsBlind.theorem_W1_i",
+    "HomometricPlanarLatticeConvexSetsBlind.theorem_W1_ii",
+    "HomometricPlanarLatticeConvexSetsBlind.theorem_W1_iii",
+    "HomometricPlanarLatticeConvexSetsBlind.corollary_W1_2",
+    "HomometricPlanarLatticeConvexSetsBlind.corollary_W1_3",
+    "HomometricPlanarLatticeConvexSetsBlind.corollary_W1_5"
+  ]
+}

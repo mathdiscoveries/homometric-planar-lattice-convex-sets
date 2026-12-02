@@ -1,0 +1,29 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Homometric planar lattice-convex sets: geometric constructibility and classification (Averkov-Langfeld Questions 2.4 & 2.7)",
+  "description": "Planar lattice-convex sets K, L in Z^2 are homometric if they share the same discrete covariogram, and nontrivially homometric if L is not a translate of K or -K. Let f_K = h_1 h_2 and f_L = +/- h_1 h_2^* be any Rosenblatt-Seymour factorization. If Newt(h_2) is two-dimensional, of lattice width one, and not centrally symmetric, then up to a Z^2-affine automorphism and translations, K = S + T_{N-1,n-1} and L = S + (-T_{N-1,n-1}) for N > n >= 1. If N - n >= 2, then S is a parallelogram and the pair is trivial; for nontrivial pairs, N = n + 1 and (K, L) is an Averkov-Langfeld Corollary 2.6 pair. Consequently every nontrivial homometric pair of width <= 3 lies in Corollary 2.6, while width >= 4 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "discrete geometry",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

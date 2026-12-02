@@ -1,0 +1,30 @@
+{
+  "family": "anthropic",
+  "model": "claude-opus-5-5",
+  "harness": "claude",
+  "effort": "high",
+  "auth_mode": "oauth",
+  "session_id": "bfe39a00-e612-4db9-97b0-bf9853a7567e",
+  "seat": "run_seat.sh -f claude -m claude-opus-5-5 -e high -K off -A -L (locked to its folder), fresh session",
+  "locked": true,
+  "sandbox_profile_sha256": "2eb3b5d6b852d65c463389e104a6a100a6a9249afebf0664eb72f7c56654591b",
+  "brief_sha256": "9b04a11327b4b289c1d9be66d5d073a56bc0d671d41ce72e3e39be69bdd09845",
+  "spec_author_family": "google",
+  "pinned_commit": "7ff7d9d",
+  "sources_sha256": "74957d99c1accde6f7c946693ebfec2da559820a6c7fed59fad79c9cacff5b82",
+  "phase1_verdict_sha256": "3c65b632c1c90e76bb6d4f71328faad89d5bf03e12ead5ae9f57b52b0c4c92d6",
+  "audit_md_sha256": "e95f97bc8f467fe40ae54c8180263f7053d2d80df5e78be085cdac0944ffaf39",
+  "fidelity_sha256": "ce7334c1e9e4a484053088cd26d7bcd8d7dc1f916f6555b8ac6b4d791d4f87f4",
+  "seat_log_sha256": "c05b174ad35e0adf8da7a3c8ca44fce91dcc16b43cd5abce6792ae4a4b32071c",
+  "proxy_denied": {
+    "barred": 0,
+    "not_allowed": 18
+  },
+  "coordinator_edits": 0,
+  "started": "2026-12-01T14:03:24-0700",
+  "finished": "2026-12-01T14:09:42-0700",
+  "exit": 0,
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "note": "Third distinct locked Anthropic session (SpecBlind 11b9c780, backtranslation 728854ea, auditor bfe39a00). Two-phase order verified by timestamps: phase1-verdict.md (14:07:40) and PHASE1.sha256 (14:07:42) written before fidelity.json (14:09:11) and audit.md (14:09:31)."
+}

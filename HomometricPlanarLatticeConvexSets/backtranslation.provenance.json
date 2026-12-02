@@ -1,0 +1,28 @@
+{
+  "family": "anthropic",
+  "model": "claude-opus-5-5",
+  "harness": "claude",
+  "effort": "high",
+  "auth_mode": "oauth",
+  "session_id": "728854ea-9bec-4b94-a57d-ca163c6b22c6",
+  "seat": "run_seat.sh -f claude -m claude-opus-5-5 -e high -K off -A -L (locked to its folder), fresh session",
+  "locked": true,
+  "sandbox_profile_sha256": "85c684774cc7c3dc8d904d64361b83a3913ba090fd8b72c7a2950dc0537eae3f",
+  "brief_sha256": "82b3b1e2313bd1f304e20482b86f9a1aef61fd33928acfde7329b4639dbf7622",
+  "packet_sha256": "2b921b5e7982833a3baabcc52770d5793b29f3b067754edebdaa95d486f31e27",
+  "packet_file_sha256": "d50218b431b67e87ef58d52efa70384848850f6fad9b77afb17a9b036b7ce2f6",
+  "backtranslation_sha256": "339ab9f9e2573aeb1a9ee84ecfb8a72f194f5b36d48906856772738193b335fb",
+  "seat_log_sha256": "651e3d6780357471e73abc5cee7a98d63d813f10fd2e5aef2fe62c11eea66d3b",
+  "proxy_denied": {
+    "barred": 0,
+    "not_allowed": 17
+  },
+  "spec_author_family": "google",
+  "coordinator_edits": 0,
+  "started": "2026-12-01T13:59:08-0700",
+  "finished": "2026-12-01T14:02:20-0700",
+  "exit": 0,
+  "renderings_count": 6,
+  "definitions_count": 29,
+  "note": "Fresh locked native Anthropic Claude Opus 5.5 session (728854ea) distinct from SpecBlind (11b9c780). Read only pinned fidelity-packet.json; _check_backtranslation 0 errors; AL12ClassificationConjecture rendered under definitions."
+}

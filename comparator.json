@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+    "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+    "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+    "HomometricPlanarLatticeConvexSets.corollary_W1_2",
+    "HomometricPlanarLatticeConvexSets.corollary_W1_3",
+    "HomometricPlanarLatticeConvexSets.corollary_W1_5"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "344501e007ae4adccaef0197c1f774cbe08edc8e62c57632004309da4939b0ed",
+  "spec_author": {
+    "family": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "family": "anthropic",
+      "model": "claude-opus-5-5",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "notes": "Two-phase blind audit (phase1-verdict.md sha256 in PHASE1.sha256, written before divergence.md/claims.md). All 6 claims exact: every Lean statement is faithful or a generalization (W1.5 and the W1(ii)/(iii) universal clauses drop premises; the AL12-pair definition uses the AL12 Cor 2.6 characterization, stronger in positive positions and in the negated W1.3 hypothesis; the cross-over is proved in the kernel). 6 Spec -> independent SpecBlind bridges on [propext, Classical.choice, Quot.sound]; axioms.out shows only standard axioms over 358 declarations; no sorry/axiom/native_decide in the library; Spec and Defs definitions identical; packet hashes match. 5 kernel non-vacuity witnesses (K0 = S0 + T_{1,0}, S0 = {(0,0),(-2,1),(-1,2)}; T_{2,0} for W1.5); W1.3 conditional receipt iff not AL12ClassificationConjecture. Non-blocking: sources_sha256 could not be reproduced from the raw theorem.md bytes (982ec2c1...41b), so it is probably a tree/manifest-convention hash, bound as briefed; the AL12 Questions 2.4/2.7 citation was not checkable offline; the w1 and Blind.covariogram footguns are false positives."
+    }
+  ],
+  "open_problems": [
+    {
+      "lean_def": "HomometricPlanarLatticeConvexSets.AL12ClassificationConjecture",
+      "source_quote": "A nontrivially homometric pair `(K, L)` in `K(Z^2)` that is not geometrically constructible, or is geometrically constructible but is not, up to an affine automorphism of `Z^2` and replacing `L` by an element of `[L]`, a pair of AL12 Corollary 2.6",
+      "lean_statement_sha256": "2f66462560bafd92b9635ee27548605e7ed0067e0cf3d84b9f0dc5ba13079fc1",
+      "open_citation": "G. Averkov and B. Langfeld, On the reconstruction of planar lattice-convex sets from the covariogram, Discrete Comput. Geom. 48 (2012), arXiv:1011.5530v3, Questions 2.4 & 2.7 (open classification of nontrivially homometric pairs in K(Z^2)).",
+      "blind_rendering": "The proposition (a definition, not an asserted theorem): for all finite subsets K, L of Z^2, if K and L are each lattice-convex (every integer point lying in the real convex hull of the set belongs to the set) and two-dimensional (the real affine span of the set is all of R^2), and K, L are nontrivially homometric (|K ∩ (K+u)| = |L ∩ (L+u)| for every u ∈ Z^2, and L is not of the form K+t or −K+t for any t ∈ Z^2), then BOTH (i) K, L are geometrically constructible (there exist finite S, T ⊆ Z^2, a translate K' of K or −K, and a translate L' of L or −L, with K' = S ⊕ T and L' = S ⊕ (−T), ⊕ meaning Minkowski sum with unique representation) AND (ii) K, L are equivalent to an AL12 Corollary-2.6 pair (there exist e ∈ GL_2(Z), t ∈ Z^2 and a translate L' of L or of −L such that (e(K)+t, e(L')+t) satisfies IsAL12Cor26PairWith n S for some n ∈ N and finite S ⊆ Z^2)."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "W1_i",
+      "is_main": true,
+      "informal_statement": "(i) After one affine automorphism of `Z^2` applied to both `K` and `L`, and translations, there are integers `N > n >= 1` and a finite `S` in `Z^2` such that, with `T = T_{N-1, n-1}`, `K = S ⊕ T` and `L = S ⊕ (-T)` (both sums direct), and, with `g = gcd(N, n)`, up to monomials and a common sign, `h2 = c(x) ([N/g]_{x^g} + y [n/g]_{x^g})` and `h1 = ([g]_x / c(x)) f_S` for some `c in Z[x]` dividing `[g]_x`. These formulas are in the coordinates after the automorphism (applied to `K`, `L`, `h1`, `h2`).",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+      "lean_statement_sha256": "8872896bbaf3519e631be4b17a5a879fab821cb832767e0ca55434943e473b3b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "HomometricPlanarLatticeConvexSets.nonvacuity_theorem_W1_i",
+      "notes": "Hypotheses: InKZ2 K, L; Homometric; IsRSFactorization (f_K = x^c1 h1 h2, f_L = ±x^c2 h1 h2*); Newt h2 2-D, HasLatticeWidth supp h2 1 (LE and GE over primitive u), Newt h2 not centrally symmetric (real centre); no 0/1/positivity condition on h1, h2. Conclusion: one e in GL2(Z) applied to K, L (image) and h1, h2 (mapDomain), independent translations, 1 <= n < N, a*g = N, b*g = n, both direct sums with T_{N-1,n-1}, c*q = [g]_x, e_*h2 = sigma x^v2 c([a]_{x^g} + y[b]_{x^g}), e_*h1 = sigma x^v1 q f_S with common sigma = ±1. Matches source exactly; Nat subtraction guarded by conjuncts 1 <= n < N. Bridge equiv_theorem_W1_i (Spec -> independent blind spec) kernel-checked."
+    },
+    {
+      "claim_id": "W1_ii",
+      "is_main": true,
+      "informal_statement": "(ii) If `L` is not in `[K]`, then `N = n + 1`, `g = 1`, `c = 1`, `h2 = f_T` and `h1 = f_S` are 0/1 (up to monomials and a common sign), and, choosing the translations of (i) so that `o ∈ S`, `(K, L)` is a pair of AL12 Corollary 2.6 with `T = T_{n, n-1}`. In particular `(K, L)` is geometrically constructible.",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+      "lean_statement_sha256": "13d72179c6d880e7c00ad7b7663738e9d20a3bd6cbb0e6ac6fff86bc328a5d65",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "HomometricPlanarLatticeConvexSets.nonvacuity_theorem_W1_ii",
+      "notes": "(A) existential: transformed pair satisfies IsAL12Cor26PairWith n S (k = n, l = n-1, o in S, direct sums, S lattice-convex wrt Z(-n-1,1)+Z(n,1), conv S 2-D, edges parallel to w1, w2, w1+w2 via slab intersection, S not centrally symmetric) with e_*h2 = sigma x^v2 f_{T_{n,n-1}}, e_*h1 = sigma x^v1 f_S; (B) GeometricallyConstructible K L; (C) universal over every decomposition and every c*q = [g]: N = n+1, gcd = 1, c = ±1 (source's c = 1 is the sign normalization, given explicitly in (A)). Characterization form of the AL12 pair is stronger than the definitional form and is proved in Lean; bridge equiv_theorem_W1_ii derives the blind's existential+universal reading. Nat subtraction guarded by 1 <= n."
+    },
+    {
+      "claim_id": "W1_iii",
+      "is_main": true,
+      "informal_statement": "(iii) The same holds with the roles of `h1` and `h2` exchanged (`P = Newt h1` of lattice width one), with `L` replaced by `-L`.",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+      "lean_statement_sha256": "c7a8916b7090a7a52c8302026062aaa6ad8d5c3e6b488ea6b0ba29fb7a72c0c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "HomometricPlanarLatticeConvexSets.nonvacuity_theorem_W1_iii",
+      "notes": "Hypotheses on Newt h1 (2-D, width one, not centrally symmetric); conclusion is (i) and, under not InEquivClass L K, (ii) for the pair (K, -L) with h1/h2 roles swapped (e_*h1 is the c*B form, e_*h2 = q f_S). Correct because (h2, h1) is an RS factorization of (K, -L), -L in [K] iff L in [K], and GC K L iff GC K (-L). Guards as in (i)/(ii); bridge equiv_theorem_W1_iii kernel-checked."
+    },
+    {
+      "claim_id": "W1_2",
+      "is_main": true,
+      "informal_statement": "If `(K, L)` is nontrivially homometric in `K(Z^2)` and `K` has lattice width at most 3, then up to an affine automorphism of `Z^2` and replacing `L` by an element of `[L]`, `(K, L)` is a pair of AL12 Corollary 2.6.",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_2",
+      "lean_statement_sha256": "de39e3cf5549ffb4c4c8cff1af525b92ab16ee7404227a9477c7f3f3490a4eea",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "HomometricPlanarLatticeConvexSets.nonvacuity_corollary_W1_2",
+      "notes": "Hypotheses InKZ2 K, L, NontriviallyHomometric, LatticeWidthLE K 3; conclusion EquivToAL12Cor26Pair (e in GL2(Z), common t harmless since L' ranges over [L]). Lean AL12-pair definition uses the characterization conditions; the omitted 'in K(Z^2), nontrivially homometric' conjuncts follow from the hypotheses by affine invariance (kernel lemma al12Equivalent_of_spec). No Nat subtraction at top level."
+    },
+    {
+      "claim_id": "W1_3",
+      "is_main": true,
+      "informal_statement": "A nontrivially homometric pair `(K, L)` in `K(Z^2)` that is not geometrically constructible, or is geometrically constructible but is not, up to an affine automorphism of `Z^2` and replacing `L` by an element of `[L]`, a pair of AL12 Corollary 2.6, has both factor polygons `Newt h1`, `Newt h2` of lattice width at least 2 in every RS factorization; in particular `K` and `L` have lattice width at least 4.",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_3",
+      "lean_statement_sha256": "b21e53951a968452ab808aab917f96d33acd4b3a16abb26a613c297ea9f1791f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "HomometricPlanarLatticeConvexSets.conditional_corollary_W1_3",
+      "open_problem": "HomometricPlanarLatticeConvexSets.AL12ClassificationConjecture",
+      "nonvacuous_witness": "",
+      "notes": "Hypothesis is the source disjunction (not GC) or (GC and not EquivToAL12Cor26Pair) verbatim; conclusion: every RS factorization has LatticeWidthGE supp h1 2 and supp h2 2, plus LatticeWidthGE K 4 and L 4. Equiv sits in negative position; Spec-Equiv implies blind-Equiv, so the Lean claim is at least as strong (contravariant bridge equiv_corollary_W1_3 kernel-checked). Non-vacuity is conditional: conditional_corollary_W1_3 proves (exists hypothesis witness) iff not AL12ClassificationConjecture."
+    },
+    {
+      "claim_id": "W1_5",
+      "is_main": true,
+      "informal_statement": "In the situation of W1(i), if `N - n >= 2` then `S` is a translate of `{i (-N, 1) + j (n, 1) : 0 <= i <= p, 0 <= j <= q}` for some `p, q >= 0`; in particular `L` is in `[K]`.",
+      "lean_theorem": "HomometricPlanarLatticeConvexSets.corollary_W1_5",
+      "lean_statement_sha256": "d2e1ca1ce83f7d503d95a7568d47b4adc607d8fd71331279644413a83a01551e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "HomometricPlanarLatticeConvexSets.nonvacuity_corollary_W1_5",
+      "notes": "Generalization: drops the W1(i) situation (homometry, RS factorization, width-one h2, coordinate change) and keeps InKZ2 K, L, 1 <= n, n + 2 <= N (= N - n >= 2 with no truncation) and both direct sums; applies to the transformed pair of (i) by affine invariance of InKZ2 and of [.]. Conclusion S = t + parallelogram N n p q and L in [K]. Bridge equiv_corollary_W1_5 derives the blind W1(i)-situated form."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith",
+      "justification": "trapezoid n (n - 1), tileLattice n (n - 1), w2 (n - 1) are all guarded by the first conjunct 1 <= n of the same definition; no truncation is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+      "justification": "trapezoid (N - 1) (n - 1) appears only inside the existential whose conjuncts include 1 <= n and n < N; the prover must supply them, so N - 1 and n - 1 are exact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+      "justification": "Existential clause: n - 1 guarded by 1 <= n inside IsAL12Cor26PairWith (same n used in the h2 formula). Universal clause: N - 1, n - 1 guarded by premises 1 <= n -> n < N."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+      "justification": "Same guards as W1_i (conjuncts 1 <= n and n < N) and W1_ii (1 <= n inside IsAL12Cor26PairWith; premises 1 <= n -> n < N in the universal clause)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.corollary_W1_5",
+      "justification": "N - 1 and n - 1 guarded by hypotheses hn : 1 <= n and hNn : n + 2 <= N; n + 2 <= N is the exact Nat form of the integer condition N - n >= 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSets.w1",
+      "justification": "Elaborated value is (-(k : Int) - 1, 1): the subtraction is in Int after the cast, so there is no Nat truncation (false positive of the static regex)."
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "HomometricPlanarLatticeConvexSets.refl",
+      "justification": "The packet elaborates IsRSFactorization with HomometricPlanarLatticeConvexSets.refl = mapDomain (fun p => -p), the exponent negation f*(x,y) = f(1/x,1/y); root refl has an incompatible type and cannot be selected there; Sanity proves refl (x^(1,2)) = x^(-1,-2)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HomometricPlanarLatticeConvexSetsBlind.covariogram",
+      "justification": "The only subtraction is p - u with p, u : Int x Int (componentwise Int subtraction); the Nat-valued .card is never subtracted (false positive of the static regex)."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

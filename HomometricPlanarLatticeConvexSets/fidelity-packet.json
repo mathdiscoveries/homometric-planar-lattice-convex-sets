@@ -1,0 +1,371 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.AL12ClassificationConjecture",
+      "type": "Prop",
+      "value": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt),\n  HomometricPlanarLatticeConvexSets.InKZ2 K →\n    HomometricPlanarLatticeConvexSets.InKZ2 L →\n      HomometricPlanarLatticeConvexSets.NontriviallyHomometric K L →\n        HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧\n          HomometricPlanarLatticeConvexSets.EquivToAL12Cor26Pair K L"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.BetweenOn",
+      "type": "(ℝ × ℝ → ℝ) → Finset HomometricPlanarLatticeConvexSets.Pt → ℝ × ℝ → Prop",
+      "value": "fun (φ : ℝ × ℝ → ℝ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (p : ℝ × ℝ) =>\n  (∃ s ∈ S, φ (HomometricPlanarLatticeConvexSets.toReal s) ≤ φ p) ∧\n    ∃ s ∈ S, φ p ≤ φ (HomometricPlanarLatticeConvexSets.toReal s)"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.CentrallySymmetric",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (S : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (c : HomometricPlanarLatticeConvexSets.Pt), ∀ (p : HomometricPlanarLatticeConvexSets.Pt), p ∈ S ↔ c - p ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.EdgesParallelTo",
+      "type": "List HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (ws : List HomometricPlanarLatticeConvexSets.Pt) (S : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∀ (p : ℝ × ℝ),\n    (∀ w ∈ ws, HomometricPlanarLatticeConvexSets.BetweenOn (HomometricPlanarLatticeConvexSets.perpForm w) S p) →\n      p ∈ (convexHull ℝ) (HomometricPlanarLatticeConvexSets.toReal '' ↑S)",
+      "value_typed": "fun (ws : List HomometricPlanarLatticeConvexSets.Pt) (S : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∀ (p : ℝ × ℝ),\n    (∀ w ∈ ws, HomometricPlanarLatticeConvexSets.BetweenOn (HomometricPlanarLatticeConvexSets.perpForm w) S p) →\n      p ∈\n        (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ))\n          (HomometricPlanarLatticeConvexSets.toReal '' (↑S : Set HomometricPlanarLatticeConvexSets.Pt))"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.EquivToAL12Cor26Pair",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (t :\n    HomometricPlanarLatticeConvexSets.Pt) (L' : Finset HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.InEquivClass L' L ∧\n      HomometricPlanarLatticeConvexSets.IsAL12Cor26Pair\n        (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) t)\n        (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) L') t)",
+      "value_typed": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (t :\n    HomometricPlanarLatticeConvexSets.Pt) (L' : Finset HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.InEquivClass L' L ∧\n      HomometricPlanarLatticeConvexSets.IsAL12Cor26Pair\n        (HomometricPlanarLatticeConvexSets.translateSet\n          (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) t)\n        (HomometricPlanarLatticeConvexSets.translateSet\n          (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) L') t)"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.GeometricallyConstructible",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (S : Finset HomometricPlanarLatticeConvexSets.Pt) (T : Finset HomometricPlanarLatticeConvexSets.Pt) (K' :\n    Finset HomometricPlanarLatticeConvexSets.Pt) (L' : Finset HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.InEquivClass K' K ∧\n      HomometricPlanarLatticeConvexSets.InEquivClass L' L ∧\n        HomometricPlanarLatticeConvexSets.IsDirectSum S T K' ∧\n          HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet T) L'"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.HasLatticeWidth",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → ℤ → Prop",
+      "value": "fun (X : Finset HomometricPlanarLatticeConvexSets.Pt) (w : ℤ) =>\n  HomometricPlanarLatticeConvexSets.LatticeWidthLE X w ∧ HomometricPlanarLatticeConvexSets.LatticeWidthGE X w"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.Homometric",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∀ (u : HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.covariogram K u = HomometricPlanarLatticeConvexSets.covariogram L u"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.InEquivClass",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (L K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (t : HomometricPlanarLatticeConvexSets.Pt),\n    L = HomometricPlanarLatticeConvexSets.translateSet K t ∨\n      L = HomometricPlanarLatticeConvexSets.translateSet (HomometricPlanarLatticeConvexSets.negSet K) t"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.InKZ2",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  HomometricPlanarLatticeConvexSets.LatticeConvex K ∧\n    HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.toReal '' ↑K)",
+      "value_typed": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  HomometricPlanarLatticeConvexSets.LatticeConvex K ∧\n    HomometricPlanarLatticeConvexSets.IsTwoDim\n      (HomometricPlanarLatticeConvexSets.toReal '' (↑K : Set HomometricPlanarLatticeConvexSets.Pt))"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsAL12Cor26Pair",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∃ (n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith n S K L"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith",
+      "type": "ℕ →\n  Finset HomometricPlanarLatticeConvexSets.Pt →\n    Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (n : ℕ) (S K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  1 ≤ n ∧\n    0 ∈ S ∧\n      HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1)) K ∧\n        HomometricPlanarLatticeConvexSets.IsDirectSum S\n            (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) L ∧\n          HomometricPlanarLatticeConvexSets.LatticeConvexWrt (HomometricPlanarLatticeConvexSets.tileLattice n (n - 1))\n              S ∧\n            HomometricPlanarLatticeConvexSets.IsTwoDim\n                ((convexHull ℝ) (HomometricPlanarLatticeConvexSets.toReal '' ↑S)) ∧\n              HomometricPlanarLatticeConvexSets.EdgesParallelTo\n                  [HomometricPlanarLatticeConvexSets.w1 n, HomometricPlanarLatticeConvexSets.w2 (n - 1),\n                    HomometricPlanarLatticeConvexSets.w1 n + HomometricPlanarLatticeConvexSets.w2 (n - 1)]\n                  S ∧\n                ¬HomometricPlanarLatticeConvexSets.CentrallySymmetric S",
+      "value_typed": "fun (n : ℕ) (S K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  1 ≤ n ∧\n    0 ∈ S ∧\n      HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1)) K ∧\n        HomometricPlanarLatticeConvexSets.IsDirectSum S\n            (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) L ∧\n          HomometricPlanarLatticeConvexSets.LatticeConvexWrt (HomometricPlanarLatticeConvexSets.tileLattice n (n - 1))\n              S ∧\n            HomometricPlanarLatticeConvexSets.IsTwoDim\n                ((convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ))\n                  (HomometricPlanarLatticeConvexSets.toReal '' (↑S : Set HomometricPlanarLatticeConvexSets.Pt))) ∧\n              HomometricPlanarLatticeConvexSets.EdgesParallelTo\n                  [HomometricPlanarLatticeConvexSets.w1 n, HomometricPlanarLatticeConvexSets.w2 (n - 1),\n                    HomometricPlanarLatticeConvexSets.w1 n + HomometricPlanarLatticeConvexSets.w2 (n - 1)]\n                  S ∧\n                ¬HomometricPlanarLatticeConvexSets.CentrallySymmetric S"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet",
+      "type": "Set (ℝ × ℝ) → Prop",
+      "value": "fun (P : Set (ℝ × ℝ)) => ∃ (c : ℝ × ℝ), ∀ (x : ℝ × ℝ), x ∈ P ↔ c - x ∈ P"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsDirectSum",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt →\n  Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (S T K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  (∀ s ∈ S, ∀ t ∈ T, s + t ∈ K) ∧\n    ∀ p ∈ K,\n      ∃! st : HomometricPlanarLatticeConvexSets.Pt × HomometricPlanarLatticeConvexSets.Pt,\n        st.1 ∈ S ∧ st.2 ∈ T ∧ st.1 + st.2 = p"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsPrimitive",
+      "type": "HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (u : HomometricPlanarLatticeConvexSets.Pt) => u.1.gcd u.2 = 1"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsRSFactorization",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt →\n  Finset HomometricPlanarLatticeConvexSets.Pt →\n    HomometricPlanarLatticeConvexSets.LPoly → HomometricPlanarLatticeConvexSets.LPoly → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly) =>\n  ∃ (c₁ : HomometricPlanarLatticeConvexSets.Pt) (c₂ : HomometricPlanarLatticeConvexSets.Pt) (ε : ℤ),\n    (ε = 1 ∨ ε = -1) ∧\n      HomometricPlanarLatticeConvexSets.genFun K = HomometricPlanarLatticeConvexSets.mono c₁ * (h₁ * h₂) ∧\n        HomometricPlanarLatticeConvexSets.genFun L =\n          ε • (HomometricPlanarLatticeConvexSets.mono c₂ * (h₁ * HomometricPlanarLatticeConvexSets.refl h₂))"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.IsTwoDim",
+      "type": "Set (ℝ × ℝ) → Prop",
+      "value": "fun (P : Set (ℝ × ℝ)) => affineSpan ℝ P = ⊤"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.LPoly",
+      "type": "Type",
+      "value": "AddMonoidAlgebra ℤ HomometricPlanarLatticeConvexSets.Pt"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.LatticeConvex",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∀ (p : HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.toReal p ∈ (convexHull ℝ) (HomometricPlanarLatticeConvexSets.toReal '' ↑K) → p ∈ K",
+      "value_typed": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ∀ (p : HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.toReal p ∈\n        (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ))\n          (HomometricPlanarLatticeConvexSets.toReal '' (↑K : Set HomometricPlanarLatticeConvexSets.Pt)) →\n      p ∈ K"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.LatticeConvexWrt",
+      "type": "Set HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (Λ : Set HomometricPlanarLatticeConvexSets.Pt) (S : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  ↑S ⊆ Λ ∧\n    ∀ p ∈ Λ,\n      HomometricPlanarLatticeConvexSets.toReal p ∈ (convexHull ℝ) (HomometricPlanarLatticeConvexSets.toReal '' ↑S) →\n        p ∈ S",
+      "value_typed": "fun (Λ : Set HomometricPlanarLatticeConvexSets.Pt) (S : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  (↑S : Set HomometricPlanarLatticeConvexSets.Pt) ⊆ Λ ∧\n    ∀ p ∈ Λ,\n      HomometricPlanarLatticeConvexSets.toReal p ∈\n          (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ))\n            (HomometricPlanarLatticeConvexSets.toReal '' (↑S : Set HomometricPlanarLatticeConvexSets.Pt)) →\n        p ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.LatticeWidthGE",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → ℤ → Prop",
+      "value": "fun (X : Finset HomometricPlanarLatticeConvexSets.Pt) (w : ℤ) =>\n  ∀ (u : HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.IsPrimitive u → ∃ p ∈ X, ∃ q ∈ X, w ≤ u.1 * (p.1 - q.1) + u.2 * (p.2 - q.2)"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.LatticeWidthLE",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → ℤ → Prop",
+      "value": "fun (X : Finset HomometricPlanarLatticeConvexSets.Pt) (w : ℤ) =>\n  ∃ (u : HomometricPlanarLatticeConvexSets.Pt),\n    HomometricPlanarLatticeConvexSets.IsPrimitive u ∧ ∀ p ∈ X, ∀ q ∈ X, u.1 * (p.1 - q.1) + u.2 * (p.2 - q.2) ≤ w"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.NontriviallyHomometric",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt → Prop",
+      "value": "fun (K L : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  HomometricPlanarLatticeConvexSets.Homometric K L ∧ ¬HomometricPlanarLatticeConvexSets.InEquivClass L K"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.Pt",
+      "type": "Type",
+      "value": "ℤ × ℤ"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.blockPoly",
+      "type": "ℕ → Polynomial ℤ",
+      "value": "fun (m : ℕ) => ∑ i ∈ Finset.range m, Polynomial.X ^ i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.blockXStep",
+      "type": "ℕ → ℕ → HomometricPlanarLatticeConvexSets.LPoly",
+      "value": "fun (m g : ℕ) => ∑ i ∈ Finset.range m, HomometricPlanarLatticeConvexSets.mono (↑(i * g), 0)",
+      "value_typed": "fun (m g : ℕ) => ∑ i ∈ Finset.range m, HomometricPlanarLatticeConvexSets.mono ((↑(i * g) : ℤ), 0)"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.covariogram",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt → ℕ",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) (u : HomometricPlanarLatticeConvexSets.Pt) =>\n  (K ∩ HomometricPlanarLatticeConvexSets.translateSet K u).card"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.genFun",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.LPoly",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) => ∑ p ∈ K, AddMonoidAlgebra.single p 1"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.mono",
+      "type": "HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.LPoly",
+      "value": "fun (p : HomometricPlanarLatticeConvexSets.Pt) => AddMonoidAlgebra.single p 1"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.negSet",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) =>\n  Finset.image (fun (p : HomometricPlanarLatticeConvexSets.Pt) => -p) K"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.newtonPoly",
+      "type": "HomometricPlanarLatticeConvexSets.LPoly → Set (ℝ × ℝ)",
+      "value": "fun (h : HomometricPlanarLatticeConvexSets.LPoly) =>\n  (convexHull ℝ) (HomometricPlanarLatticeConvexSets.toReal '' ↑h.coeff.support)",
+      "value_typed": "fun (h : HomometricPlanarLatticeConvexSets.LPoly) =>\n  (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ))\n    (HomometricPlanarLatticeConvexSets.toReal '' (↑h.coeff.support : Set HomometricPlanarLatticeConvexSets.Pt))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.parallelogram",
+      "type": "ℕ → ℕ → ℕ → ℕ → Finset HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (N n p q : ℕ) =>\n  Finset.image (fun (ij : ℕ × ℕ) => ↑ij.1 • (-↑N, 1) + ↑ij.2 • (↑n, 1)) (Finset.range (p + 1) ×ˢ Finset.range (q + 1))",
+      "value_typed": "fun (N n p q : ℕ) =>\n  Finset.image (fun (ij : ℕ × ℕ) => (↑ij.1 : ℤ) • (-(↑N : ℤ), 1) + (↑ij.2 : ℤ) • ((↑n : ℤ), 1))\n    (Finset.range (p + 1) ×ˢ Finset.range (q + 1))"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.perpForm",
+      "type": "HomometricPlanarLatticeConvexSets.Pt → ℝ × ℝ → ℝ",
+      "value": "fun (w : HomometricPlanarLatticeConvexSets.Pt) (p : ℝ × ℝ) => ↑w.2 * p.1 - ↑w.1 * p.2",
+      "value_typed": "fun (w : HomometricPlanarLatticeConvexSets.Pt) (p : ℝ × ℝ) => (↑w.2 : ℝ) * p.1 - (↑w.1 : ℝ) * p.2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.polyToLPoly",
+      "type": "Polynomial ℤ → HomometricPlanarLatticeConvexSets.LPoly",
+      "value": "fun (p : Polynomial ℤ) => ∑ i ∈ p.support, AddMonoidAlgebra.single (↑i, 0) (p.coeff i)",
+      "value_typed": "fun (p : Polynomial ℤ) => ∑ i ∈ p.support, AddMonoidAlgebra.single ((↑i : ℤ), 0) ((p.coeff : ℕ → ℤ) i)"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.refl",
+      "type": "HomometricPlanarLatticeConvexSets.LPoly → HomometricPlanarLatticeConvexSets.LPoly",
+      "value": "fun (f : HomometricPlanarLatticeConvexSets.LPoly) =>\n  AddMonoidAlgebra.mapDomain (fun (p : HomometricPlanarLatticeConvexSets.Pt) => -p) f"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.tileLattice",
+      "type": "ℕ → ℕ → Set HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (k l : ℕ) =>\n  {p : HomometricPlanarLatticeConvexSets.Pt |\n    ∃ (a : ℤ) (b : ℤ), p = a • HomometricPlanarLatticeConvexSets.w1 k + b • HomometricPlanarLatticeConvexSets.w2 l}"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.toReal",
+      "type": "HomometricPlanarLatticeConvexSets.Pt → ℝ × ℝ",
+      "value": "fun (p : HomometricPlanarLatticeConvexSets.Pt) => (↑p.1, ↑p.2)",
+      "value_typed": "fun (p : HomometricPlanarLatticeConvexSets.Pt) => ((↑p.1 : ℝ), (↑p.2 : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.translateSet",
+      "type": "Finset HomometricPlanarLatticeConvexSets.Pt →\n  HomometricPlanarLatticeConvexSets.Pt → Finset HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (K : Finset HomometricPlanarLatticeConvexSets.Pt) (t : HomometricPlanarLatticeConvexSets.Pt) =>\n  Finset.image (fun (x : HomometricPlanarLatticeConvexSets.Pt) => x + t) K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.trapezoid",
+      "type": "ℕ → ℕ → Finset HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (k l : ℕ) =>\n  Finset.image (fun (i : ℕ) => (↑i, 0)) (Finset.range (k + 1)) ∪\n    Finset.image (fun (i : ℕ) => (↑i, 1)) (Finset.range (l + 1))",
+      "value_typed": "fun (k l : ℕ) =>\n  Finset.image (fun (i : ℕ) => ((↑i : ℤ), 0)) (Finset.range (k + 1)) ∪\n    Finset.image (fun (i : ℕ) => ((↑i : ℤ), 1)) (Finset.range (l + 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.w1",
+      "type": "ℕ → HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (k : ℕ) => (-↑k - 1, 1)",
+      "value_typed": "fun (k : ℕ) => (-(↑k : ℤ) - 1, 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "HomometricPlanarLatticeConvexSets.w2",
+      "type": "ℕ → HomometricPlanarLatticeConvexSets.Pt",
+      "value": "fun (l : ℕ) => (↑l + 1, 1)",
+      "value_typed": "fun (l : ℕ) => ((↑l : ℤ) + 1, 1)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.corollary_W1_5",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.refl",
+      "details": [
+        "refl"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "HomometricPlanarLatticeConvexSets.Spec",
+  "theorems": [
+    {
+      "name": "HomometricPlanarLatticeConvexSets.corollary_W1_2",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.NontriviallyHomometric K L → HomometricPlanarLatticeConvexSets.LatticeWidthLE K 3 → HomometricPlanarLatticeConvexSets.EquivToAL12Cor26Pair K L",
+      "statement_sha256": "de39e3cf5549ffb4c4c8cff1af525b92ab16ee7404227a9477c7f3f3490a4eea"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.corollary_W1_3",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.NontriviallyHomometric K L → ¬HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∨ HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧ ¬HomometricPlanarLatticeConvexSets.EquivToAL12Cor26Pair K L → (∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.LatticeWidthGE h₁.coeff.support 2 ∧ HomometricPlanarLatticeConvexSets.LatticeWidthGE h₂.coeff.support 2) ∧ HomometricPlanarLatticeConvexSets.LatticeWidthGE K 4 ∧ HomometricPlanarLatticeConvexSets.LatticeWidthGE L 4",
+      "statement_sha256": "b21e53951a968452ab808aab917f96d33acd4b3a16abb26a613c297ea9f1791f"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.corollary_W1_5",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → ∀ (N n : ℕ), 1 ≤ n → n + 2 ≤ N → ∀ (S : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) K → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) L → (∃ (t : HomometricPlanarLatticeConvexSets.Pt) (p : ℕ) (q : ℕ), S = HomometricPlanarLatticeConvexSets.translateSet (HomometricPlanarLatticeConvexSets.parallelogram N n p q) t) ∧ HomometricPlanarLatticeConvexSets.InEquivClass L K",
+      "statement_sha256": "d2e1ca1ce83f7d503d95a7568d47b4adc607d8fd71331279644413a83a01551e"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.theorem_W1_i",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.Homometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₂.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → ∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (N : ℕ) (n : ℕ) (a : ℕ) (b : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c : Polynomial ℤ) (q : Polynomial ℤ) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), 1 ≤ n ∧ n < N ∧ a * N.gcd n = N ∧ b * N.gcd n = n ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) L) tL) ∧ (σ = 1 ∨ σ = -1) ∧ c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * (HomometricPlanarLatticeConvexSets.polyToLPoly c * (HomometricPlanarLatticeConvexSets.blockXStep a (N.gcd n) + HomometricPlanarLatticeConvexSets.mono (0, 1) * HomometricPlanarLatticeConvexSets.blockXStep b (N.gcd n)))) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * (HomometricPlanarLatticeConvexSets.polyToLPoly q * HomometricPlanarLatticeConvexSets.genFun S))",
+      "statement_sha256": "8872896bbaf3519e631be4b17a5a879fab821cb832767e0ca55434943e473b3b",
+      "statement_typed": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.Homometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₂.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → ∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (N : ℕ) (n : ℕ) (a : ℕ) (b : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c : Polynomial ℤ) (q : Polynomial ℤ) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), 1 ≤ n ∧ n < N ∧ a * N.gcd n = N ∧ b * N.gcd n = n ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) L) tL) ∧ (σ = 1 ∨ σ = -1) ∧ c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * (HomometricPlanarLatticeConvexSets.polyToLPoly c * (HomometricPlanarLatticeConvexSets.blockXStep a (N.gcd n) + HomometricPlanarLatticeConvexSets.mono (0, 1) * HomometricPlanarLatticeConvexSets.blockXStep b (N.gcd n)))) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * (HomometricPlanarLatticeConvexSets.polyToLPoly q * HomometricPlanarLatticeConvexSets.genFun S))"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.theorem_W1_ii",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.NontriviallyHomometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₂.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith n S (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) L) tL) ∧ (σ = 1 ∨ σ = -1) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * HomometricPlanarLatticeConvexSets.genFun (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * HomometricPlanarLatticeConvexSets.genFun S)) ∧ HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧ ∀ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK tL : HomometricPlanarLatticeConvexSets.Pt) (N n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c q : Polynomial ℤ), 1 ≤ n → n < N → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) L) tL) → c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) → N = n + 1 ∧ N.gcd n = 1 ∧ (c = 1 ∨ c = -1)",
+      "statement_sha256": "13d72179c6d880e7c00ad7b7663738e9d20a3bd6cbb0e6ac6fff86bc328a5d65",
+      "statement_typed": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.NontriviallyHomometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₂.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₂) → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith n S (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) L) tL) ∧ (σ = 1 ∨ σ = -1) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * HomometricPlanarLatticeConvexSets.genFun (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * HomometricPlanarLatticeConvexSets.genFun S)) ∧ HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧ ∀ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK tL : HomometricPlanarLatticeConvexSets.Pt) (N n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c q : Polynomial ℤ), 1 ≤ n → n < N → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) L) tL) → c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) → N = n + 1 ∧ N.gcd n = 1 ∧ (c = 1 ∨ c = -1)"
+    },
+    {
+      "name": "HomometricPlanarLatticeConvexSets.theorem_W1_iii",
+      "statement": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.Homometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₁) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₁.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₁) → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (N : ℕ) (n : ℕ) (a : ℕ) (b : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c : Polynomial ℤ) (q : Polynomial ℤ) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), 1 ≤ n ∧ n < N ∧ a * N.gcd n = N ∧ b * N.gcd n = n ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) (HomometricPlanarLatticeConvexSets.negSet L)) tL) ∧ (σ = 1 ∨ σ = -1) ∧ c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * (HomometricPlanarLatticeConvexSets.polyToLPoly c * (HomometricPlanarLatticeConvexSets.blockXStep a (N.gcd n) + HomometricPlanarLatticeConvexSets.mono (0, 1) * HomometricPlanarLatticeConvexSets.blockXStep b (N.gcd n)))) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * (HomometricPlanarLatticeConvexSets.polyToLPoly q * HomometricPlanarLatticeConvexSets.genFun S))) ∧ (¬HomometricPlanarLatticeConvexSets.InEquivClass L K → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith n S (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) (HomometricPlanarLatticeConvexSets.negSet L)) tL) ∧ (σ = 1 ∨ σ = -1) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * HomometricPlanarLatticeConvexSets.genFun (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) ∧ AddMonoidAlgebra.mapDomain (⇑e) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * HomometricPlanarLatticeConvexSets.genFun S)) ∧ HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧ ∀ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK tL : HomometricPlanarLatticeConvexSets.Pt) (N n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c q : Polynomial ℤ), 1 ≤ n → n < N → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) K) tK) → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e) (HomometricPlanarLatticeConvexSets.negSet L)) tL) → c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) → N = n + 1 ∧ N.gcd n = 1 ∧ (c = 1 ∨ c = -1))",
+      "statement_sha256": "c7a8916b7090a7a52c8302026062aaa6ad8d5c3e6b488ea6b0ba29fb7a72c0c1",
+      "statement_typed": "∀ (K L : Finset HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.InKZ2 K → HomometricPlanarLatticeConvexSets.InKZ2 L → HomometricPlanarLatticeConvexSets.Homometric K L → ∀ (h₁ h₂ : HomometricPlanarLatticeConvexSets.LPoly), HomometricPlanarLatticeConvexSets.IsRSFactorization K L h₁ h₂ → HomometricPlanarLatticeConvexSets.IsTwoDim (HomometricPlanarLatticeConvexSets.newtonPoly h₁) → HomometricPlanarLatticeConvexSets.HasLatticeWidth h₁.coeff.support 1 → ¬HomometricPlanarLatticeConvexSets.IsCentrallySymmetricSet (HomometricPlanarLatticeConvexSets.newtonPoly h₁) → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (N : ℕ) (n : ℕ) (a : ℕ) (b : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c : Polynomial ℤ) (q : Polynomial ℤ) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), 1 ≤ n ∧ n < N ∧ a * N.gcd n = N ∧ b * N.gcd n = n ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) ∧ HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) (HomometricPlanarLatticeConvexSets.negSet L)) tL) ∧ (σ = 1 ∨ σ = -1) ∧ c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * (HomometricPlanarLatticeConvexSets.polyToLPoly c * (HomometricPlanarLatticeConvexSets.blockXStep a (N.gcd n) + HomometricPlanarLatticeConvexSets.mono (0, 1) * HomometricPlanarLatticeConvexSets.blockXStep b (N.gcd n)))) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * (HomometricPlanarLatticeConvexSets.polyToLPoly q * HomometricPlanarLatticeConvexSets.genFun S))) ∧ (¬HomometricPlanarLatticeConvexSets.InEquivClass L K → (∃ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK : HomometricPlanarLatticeConvexSets.Pt) (tL : HomometricPlanarLatticeConvexSets.Pt) (n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (σ : ℤ) (v₁ : HomometricPlanarLatticeConvexSets.Pt) (v₂ : HomometricPlanarLatticeConvexSets.Pt), HomometricPlanarLatticeConvexSets.IsAL12Cor26PairWith n S (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) (HomometricPlanarLatticeConvexSets.negSet L)) tL) ∧ (σ = 1 ∨ σ = -1) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₁ = σ • (HomometricPlanarLatticeConvexSets.mono v₁ * HomometricPlanarLatticeConvexSets.genFun (HomometricPlanarLatticeConvexSets.trapezoid n (n - 1))) ∧ AddMonoidAlgebra.mapDomain (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) h₂ = σ • (HomometricPlanarLatticeConvexSets.mono v₂ * HomometricPlanarLatticeConvexSets.genFun S)) ∧ HomometricPlanarLatticeConvexSets.GeometricallyConstructible K L ∧ ∀ (e : HomometricPlanarLatticeConvexSets.Pt ≃+ HomometricPlanarLatticeConvexSets.Pt) (tK tL : HomometricPlanarLatticeConvexSets.Pt) (N n : ℕ) (S : Finset HomometricPlanarLatticeConvexSets.Pt) (c q : Polynomial ℤ), 1 ≤ n → n < N → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1)) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) K) tK) → HomometricPlanarLatticeConvexSets.IsDirectSum S (HomometricPlanarLatticeConvexSets.negSet (HomometricPlanarLatticeConvexSets.trapezoid (N - 1) (n - 1))) (HomometricPlanarLatticeConvexSets.translateSet (Finset.image (⇑e : HomometricPlanarLatticeConvexSets.Pt → HomometricPlanarLatticeConvexSets.Pt) (HomometricPlanarLatticeConvexSets.negSet L)) tL) → c * q = HomometricPlanarLatticeConvexSets.blockPoly (N.gcd n) → N = n + 1 ∧ N.gcd n = 1 ∧ (c = 1 ∨ c = -1))"
+    }
+  ]
+}
