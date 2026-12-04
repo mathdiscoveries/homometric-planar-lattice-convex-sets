@@ -28,6 +28,11 @@
       "identifier": "https://mathdiscoveries.org/results/homometric-planar-lattice-convex-sets",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.4171/JEMS/179",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
