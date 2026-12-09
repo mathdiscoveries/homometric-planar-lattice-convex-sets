@@ -101,3 +101,5 @@ alignment:
       informal: "**Corollary W1.3.** A nontrivially homometric pair `(K, L)` in `K(ℤ²)` that is not geometrically constructible, or is geometrically constructible but is not (up to an affine automorphism of `ℤ²` and replacing `L` by an element of `[L]`) a pair of AL12 Corollary 2.6, has both factor polygons `Newt h₁`, `Newt h₂` of lattice width at least `2` in every RS factorization; in particular `K` and `L` have lattice width at least `4`."
     - name: "corollary_W1_5"
       informal: "**Corollary W1.5.** In the situation of W1(i), if `N - n ≥ 2`, then `S` is a translate of `{i (-N, 1) + j (n, 1) : 0 ≤ i ≤ p, 0 ≤ j ≤ q}` for some `p, q ≥ 0`; in particular `L ∈ [K]`."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to G. Averkov and cited authors in sources."
