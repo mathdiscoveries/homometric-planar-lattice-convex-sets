@@ -1,0 +1,346 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "minimal_pair_direct_sums",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "minimal_pair_in_kz2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "minimal_pair_homometric",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "minimal_pair_nontrivial",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "minimal_pair_width_three",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w15_parallelogram_direct_and_kz2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w15_parallelogram_trivial",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w15_triangle_not_lattice_convex",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w15_parallelogram_width_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "signed_one_sided_exists_and_killed_by_L1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma12_exhaustive_division_zero_mismatches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cor26_family_n1_n2_n3_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cor26_high_width_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "origin_shift_remark_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g_gt_1_divisor_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g_gt_1_both_rs_factorizations",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g2_example_width_verified",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "checksPassed": {
+      "auxiliary": false,
+      "key": "checksPassed",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "checksTotal": {
+      "auxiliary": false,
+      "key": "checksTotal",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "cor26DilCard": {
+      "auxiliary": false,
+      "key": "cor26DilCard",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "cor26DilSCard": {
+      "auxiliary": false,
+      "key": "cor26DilSCard",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "cor26DilWidth": {
+      "auxiliary": false,
+      "key": "cor26DilWidth",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "cor26N1Card": {
+      "auxiliary": true,
+      "key": "cor26N1Card",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "cor26N1Width": {
+      "auxiliary": true,
+      "key": "cor26N1Width",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cor26N2Card": {
+      "auxiliary": false,
+      "key": "cor26N2Card",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "cor26N2Width": {
+      "auxiliary": false,
+      "key": "cor26N2Width",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cor26N3Card": {
+      "auxiliary": false,
+      "key": "cor26N3Card",
+      "note": "",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "cor26N3Width": {
+      "auxiliary": false,
+      "key": "cor26N3Width",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "g2ExampleCard": {
+      "auxiliary": false,
+      "key": "g2ExampleCard",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "g2ExampleWidth": {
+      "auxiliary": false,
+      "key": "g2ExampleWidth",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "minPairCard": {
+      "auxiliary": false,
+      "key": "minPairCard",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "minPairSCard": {
+      "auxiliary": false,
+      "key": "minPairSCard",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "minPairTCard": {
+      "auxiliary": false,
+      "key": "minPairTCard",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "minPairWidth": {
+      "auxiliary": false,
+      "key": "minPairWidth",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "rpCases": {
+      "auxiliary": false,
+      "key": "rpCases",
+      "note": "",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "rpMaxM": {
+      "auxiliary": false,
+      "key": "rpMaxM",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "rpMaxN": {
+      "auxiliary": false,
+      "key": "rpMaxN",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "rpMismatches": {
+      "auxiliary": false,
+      "key": "rpMismatches",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "rpOneSided": {
+      "auxiliary": false,
+      "key": "rpOneSided",
+      "note": "",
+      "ratio": null,
+      "raw": "1798",
+      "tex": "1798",
+      "word": "one thousand seven hundred ninety-eight"
+    },
+    "rpTested": {
+      "auxiliary": false,
+      "key": "rpTested",
+      "note": "",
+      "ratio": null,
+      "raw": "32102",
+      "tex": "32{,}102",
+      "word": "thirty-two thousand one hundred two"
+    },
+    "rpTwoSided": {
+      "auxiliary": false,
+      "key": "rpTwoSided",
+      "note": "",
+      "ratio": null,
+      "raw": "525",
+      "tex": "525",
+      "word": "five hundred twenty-five"
+    },
+    "signedMutantTerms": {
+      "auxiliary": false,
+      "key": "signedMutantTerms",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "w15ParCard": {
+      "auxiliary": false,
+      "key": "w15ParCard",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "w15ParWidth": {
+      "auxiliary": false,
+      "key": "w15ParWidth",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "w15TriMissingCount": {
+      "auxiliary": false,
+      "key": "w15TriMissingCount",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    }
+  }
+}
